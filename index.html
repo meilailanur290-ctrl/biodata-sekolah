@@ -22,8 +22,10 @@
         <button onclick="tambahSiswa()">Tambah Siswa</button>
         <div id="formSiswa" style="display:none;">
     <input type="text" id="namaBaru" placeholder="Nama siswa">
+            <input type="file" id="fotoBaru" accept="image/*">
     <input type="text" id="nisBaru" placeholder="NIS">
     <input type="text" id="kelasBaru" placeholder="Kelas">
+            <input type="file" id="fotoBaru" accept="image/*">
 
     <button onclick="simpanSiswa()">Simpan</button>
         </div>
@@ -34,12 +36,14 @@
                 <th>Nama</th>
                 <th>NIS</th>
                 <th>Kelas</th>
+                <th>Foto</th>
             </tr>
             <tr>
                 <td>1</td>
                 <td>Mei</td>
                 <td>001</td>
                 <td>XI TKJ</td>
+                <td>Belum ada foto</td>
             </tr>
         </table>
     </div>
@@ -81,24 +85,39 @@ function simpanSiswa() {
     let nama = document.getElementById("namaBaru").value;
     let nis = document.getElementById("nisBaru").value;
     let kelas = document.getElementById("kelasBaru").value;
+    let foto = document.getElementById("fotoBaru").files[0];
 
-    if (nama === "" || nis === "" || kelas === "") {
-        alert("Semua data harus diisi!");
-        return;
-    }
+    if (nama === "" || nis === "" || kelas === "" || !foto) {
+    alert("Semua data dan foto harus diisi!");
+    return;
+        }
+        }
 
     let tabel = document.getElementById("tabelSiswa");
-    let baris = tabel.insertRow();
+let baris = tabel.insertRow();
 
-    baris.insertCell(0).textContent = tabel.rows.length - 1;
-    baris.insertCell(1).textContent = nama;
-    baris.insertCell(2).textContent = nis;
-    baris.insertCell(3).textContent = kelas;
+baris.insertCell(0).textContent = tabel.rows.length - 1;
+baris.insertCell(1).textContent = nama;
+baris.insertCell(2).textContent = nis;
+baris.insertCell(3).textContent = kelas;
+
+let selFoto = baris.insertCell(4);
+let gambar = document.createElement("img");
+gambar.width = 70;
+gambar.alt = "Foto " + nama;
+
+let reader = new FileReader();
+reader.onload = function(e) {
+    gambar.src = e.target.result;
+    selFoto.appendChild(gambar);
+};
+reader.readAsDataURL(foto);
 
     document.getElementById("formSiswa").style.display = "none";
     document.getElementById("namaBaru").value = "";
     document.getElementById("nisBaru").value = "";
     document.getElementById("kelasBaru").value = "";
+        document.getElementById("fotoBaru").value = "";
 
     alert("Data siswa berhasil ditambahkan!");
         }
