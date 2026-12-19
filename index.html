@@ -19,9 +19,16 @@
         <h2>Data Siswa</h2>
 
         <input type="text" placeholder="Cari nama siswa...">
-        <button>Tambah Siswa</button>
+        <button onclick="tambahSiswa()">Tambah Siswa</button>
+        <div id="formSiswa" style="display:none;">
+    <input type="text" id="namaBaru" placeholder="Nama siswa">
+    <input type="text" id="nisBaru" placeholder="NIS">
+    <input type="text" id="kelasBaru" placeholder="Kelas">
 
-        <table border="1">
+    <button onclick="simpanSiswa()">Simpan</button>
+        </div>
+
+       <table border="1" id="tabelSiswa">
             <tr>
                 <th>No</th>
                 <th>Nama</th>
@@ -65,6 +72,35 @@
         function tampilkanGuru() {
             document.getElementById("halamanSiswa").style.display = "none";
             document.getElementById("halamanGuru").style.display = "block";
+        }
+        function tambahSiswa() {
+    document.getElementById("formSiswa").style.display = "block";
+}
+
+function simpanSiswa() {
+    let nama = document.getElementById("namaBaru").value;
+    let nis = document.getElementById("nisBaru").value;
+    let kelas = document.getElementById("kelasBaru").value;
+
+    if (nama === "" || nis === "" || kelas === "") {
+        alert("Semua data harus diisi!");
+        return;
+    }
+
+    let tabel = document.getElementById("tabelSiswa");
+    let baris = tabel.insertRow();
+
+    baris.insertCell(0).textContent = tabel.rows.length - 1;
+    baris.insertCell(1).textContent = nama;
+    baris.insertCell(2).textContent = nis;
+    baris.insertCell(3).textContent = kelas;
+
+    document.getElementById("formSiswa").style.display = "none";
+    document.getElementById("namaBaru").value = "";
+    document.getElementById("nisBaru").value = "";
+    document.getElementById("kelasBaru").value = "";
+
+    alert("Data siswa berhasil ditambahkan!");
         }
     </script>
 
