@@ -14,7 +14,7 @@
 
     <button onclick="tampilkanSiswa()">Siswa</button>
 <button onclick="tampilkanGuru()">Guru</button>
-
+    <div id="halamanSiswa">
     <h2>Data Siswa</h2>
 
     <input type="text" placeholder="Cari nama siswa...">
@@ -34,16 +34,37 @@
             <td>001</td>
             <td>XI TKJ</td>
         </tr>
+    </div>
+    <div id="halamanGuru" style="display:none;">
+    <h2>Data Guru</h2>
+
+    <table border="1">
+        <tr>
+            <th>No</th>
+            <th>Nama Guru</th>
+            <th>Mata Pelajaran</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Nama Guru</td>
+            <td>Produktif TKJ</td>
+        </tr>
+    </table>
+    </div>
     </table>
       <script src="script.js"></script>
     <script>
+    
 function tampilkanSiswa() {
-    alert("Kamu membuka Data Siswa");
+    document.getElementById("halamanSiswa").style.display = "block";
+    document.getElementById("halamanGuru").style.display = "none";
 }
 
 function tampilkanGuru() {
-    alert("Kamu membuka Data Guru");
+    document.getElementById("halamanSiswa").style.display = "none";
+    document.getElementById("halamanGuru").style.display = "block";
 }
+    
     </script>
 
 </body>
