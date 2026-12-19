@@ -9,6 +9,12 @@ let dataSiswa = JSON.parse(localStorage.getItem("dataSiswa")) || [
     }
 ];
 
+// PERBAIKAN DATA GURU
+if (localStorage.getItem("perbaikanDataGuru") !== "1") {
+    localStorage.removeItem("dataGuru");
+    localStorage.setItem("perbaikanDataGuru", "1");
+}
+
 let dataGuru = JSON.parse(localStorage.getItem("dataGuru")) || [
     {
         id: 1,
