@@ -1,4 +1,6 @@
 
+        
+// DATA SISWA
 let dataSiswa = JSON.parse(localStorage.getItem("dataSiswa")) || [
     {
         id: 1,
@@ -9,10 +11,11 @@ let dataSiswa = JSON.parse(localStorage.getItem("dataSiswa")) || [
     }
 ];
 
-// PERBAIKAN DATA GURU
-if (localStorage.getItem("perbaikanDataGuru") !== "1") {
+// DATA GURU
+// Perbaikan khusus agar data guru lama yang salah diganti.
+if (localStorage.getItem("perbaikanDataGuruV2") !== "1") {
     localStorage.removeItem("dataGuru");
-    localStorage.setItem("perbaikanDataGuru", "1");
+    localStorage.setItem("perbaikanDataGuruV2", "1");
 }
 
 let dataGuru = JSON.parse(localStorage.getItem("dataGuru")) || [
@@ -24,15 +27,17 @@ let dataGuru = JSON.parse(localStorage.getItem("dataGuru")) || [
     }
 ];
 
+// SIMPAN DATA
 function simpanPenyimpanan() {
     try {
         localStorage.setItem("dataSiswa", JSON.stringify(dataSiswa));
         localStorage.setItem("dataGuru", JSON.stringify(dataGuru));
     } catch (error) {
-        alert("Penyimpanan penuh. Coba gunakan foto yang lebih kecil.");
+        alert("Penyimpanan penuh. Gunakan foto yang lebih kecil.");
     }
 }
 
+// PINDAH HALAMAN
 function tampilkanHalaman(nama) {
     document.querySelectorAll(".halaman").forEach(function(halaman) {
         halaman.style.display = "none";
@@ -46,15 +51,18 @@ function tampilkanHalaman(nama) {
     perbaruiStatistik();
 }
 
+// STATISTIK
 function perbaruiStatistik() {
     document.getElementById("jumlahSiswa").textContent = dataSiswa.length;
     document.getElementById("jumlahGuru").textContent = dataGuru.length;
 }
 
+// TUTUP FORM
 function tutupForm(id) {
     document.getElementById(id).style.display = "none";
 }
 
+// BACA FOTO
 function bacaFoto(input, callback) {
     let file = input.files[0];
 
@@ -64,7 +72,7 @@ function bacaFoto(input, callback) {
     }
 
     if (!file.type.startsWith("image/")) {
-        alert("Pilih file gambar yang benar!");
+        alert("File harus berupa gambar!");
         callback(undefined);
         return;
     }
@@ -82,14 +90,16 @@ function bacaFoto(input, callback) {
     };
 
     reader.onerror = function() {
-        alert("Foto gagal dibaca.");
+        alert("Foto gagal dibaca!");
         callback(undefined);
     };
 
     reader.readAsDataURL(file);
 }
 
-// SISWA
+// ========================
+// FITUR SISWA
+// ========================
 
 function bukaFormSiswa() {
     document.getElementById("idSiswa").value = "";
@@ -97,6 +107,7 @@ function bukaFormSiswa() {
     document.getElementById("nisSiswa").value = "";
     document.getElementById("kelasSiswa").value = "";
     document.getElementById("fotoSiswa").value = "";
+
     document.getElementById("judulFormSiswa").textContent = "Tambah Siswa";
     document.getElementById("formSiswa").style.display = "block";
 }
@@ -106,6 +117,7 @@ function simpanSiswa() {
     let nama = document.getElementById("namaSiswa").value.trim();
     let nis = document.getElementById("nisSiswa").value.trim();
     let kelas = document.getElementById("kelasSiswa").value.trim();
+    let inputFoto = document.getElementById("fotoSiswa");
 
     if (!nama || !nis || !kelas) {
         alert("Nama, NIS, dan kelas harus diisi!");
@@ -118,7 +130,6 @@ function simpanSiswa() {
     }
 
     let indeks = dataSiswa.findIndex(s => String(s.id) === id);
-    let inputFoto = document.getElementById("fotoSiswa");
 
     function lanjutkan(foto) {
         if (foto === undefined) return;
@@ -127,7 +138,10 @@ function simpanSiswa() {
             dataSiswa[indeks].nama = nama;
             dataSiswa[indeks].nis = nis;
             dataSiswa[indeks].kelas = kelas;
-            if (foto !== null) dataSiswa[indeks].foto = foto;
+
+            if (foto !== null) {
+                dataSiswa[indeks].foto = foto;
+            }
         } else {
             dataSiswa.push({
                 id: Date.now(),
@@ -142,6 +156,7 @@ function simpanSiswa() {
         tutupForm("formSiswa");
         tampilkanSiswa();
         perbaruiStatistik();
+
         alert("Data siswa berhasil disimpan!");
     }
 
@@ -170,28 +185,52 @@ function tampilkanSiswa() {
         hasil.length === 0 ? "Data siswa tidak ditemukan." : "";
 
     hasil.forEach(function(s, index) {
-        let foto = s.foto
-            ? `<img src="${s.foto}" alt="Foto siswa">`
-            : "Belum ada foto";
-
         let tr = document.createElement("tr");
 
-        tr.innerHTML = `
-            <td>${index + 1}</td>
-            <td>${foto}</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td class="aksi">
-                <button class="edit" onclick="editSiswa(${s.id})">Edit</button>
-                <button class="hapus" onclick="hapusSiswa(${s.id})">Hapus</button>
-            </td>
-        `;
+        let nomor = document.createElement("td");
+        nomor.textContent = index + 1;
 
-        tr.cells[2].textContent = s.nama;
-        tr.cells[3].textContent = s.nis;
-        tr.cells[4].textContent = s.kelas;
+        let selFoto = document.createElement("td");
 
+        if (s.foto) {
+            let gambar = document.createElement("img");
+            gambar.src = s.foto;
+            gambar.alt = "Foto siswa";
+            selFoto.appendChild(gambar);
+        } else {
+            selFoto.textContent = "Belum ada foto";
+        }
+
+        let nama = document.createElement("td");
+        nama.textContent = s.nama;
+
+        let nis = document.createElement("td");
+        nis.textContent = s.nis;
+
+        let kelas = document.createElement("td");
+        kelas.textContent = s.kelas;
+
+        let aksi = document.createElement("td");
+        aksi.className = "aksi";
+
+        let tombolEdit = document.createElement("button");
+        tombolEdit.textContent = "Edit";
+        tombolEdit.className = "edit";
+        tombolEdit.onclick = function() {
+            editSiswa(s.id);
+        };
+
+        let tombolHapus = document.createElement("button");
+        tombolHapus.textContent = "Hapus";
+        tombolHapus.className = "hapus";
+        tombolHapus.onclick = function() {
+            hapusSiswa(s.id);
+        };
+
+        aksi.appendChild(tombolEdit);
+        aksi.appendChild(tombolHapus);
+
+        tr.append(nomor, selFoto, nama, nis, kelas, aksi);
         isi.appendChild(tr);
     });
 }
@@ -205,6 +244,7 @@ function editSiswa(id) {
     document.getElementById("nisSiswa").value = s.nis;
     document.getElementById("kelasSiswa").value = s.kelas;
     document.getElementById("fotoSiswa").value = "";
+
     document.getElementById("judulFormSiswa").textContent = "Edit Siswa";
     document.getElementById("formSiswa").style.display = "block";
 }
@@ -213,18 +253,22 @@ function hapusSiswa(id) {
     if (!confirm("Yakin ingin menghapus data siswa ini?")) return;
 
     dataSiswa = dataSiswa.filter(s => s.id !== id);
+
     simpanPenyimpanan();
     tampilkanSiswa();
     perbaruiStatistik();
 }
 
-// GURU
+// ========================
+// FITUR GURU
+// ========================
 
 function bukaFormGuru() {
     document.getElementById("idGuru").value = "";
     document.getElementById("namaGuru").value = "";
     document.getElementById("mapelGuru").value = "";
     document.getElementById("fotoGuru").value = "";
+
     document.getElementById("judulFormGuru").textContent = "Tambah Guru";
     document.getElementById("formGuru").style.display = "block";
 }
@@ -233,7 +277,6 @@ function simpanGuru() {
     let id = document.getElementById("idGuru").value;
     let nama = document.getElementById("namaGuru").value.trim();
     let mapel = document.getElementById("mapelGuru").value.trim();
-    let indeks = dataGuru.findIndex(g => String(g.id) === id);
     let inputFoto = document.getElementById("fotoGuru");
 
     if (!nama || !mapel) {
@@ -241,13 +284,18 @@ function simpanGuru() {
         return;
     }
 
+    let indeks = dataGuru.findIndex(g => String(g.id) === id);
+
     function lanjutkan(foto) {
         if (foto === undefined) return;
 
         if (indeks >= 0) {
             dataGuru[indeks].nama = nama;
             dataGuru[indeks].mapel = mapel;
-            if (foto !== null) dataGuru[indeks].foto = foto;
+
+            if (foto !== null) {
+                dataGuru[indeks].foto = foto;
+            }
         } else {
             dataGuru.push({
                 id: Date.now(),
@@ -261,6 +309,7 @@ function simpanGuru() {
         tutupForm("formGuru");
         tampilkanGuru();
         perbaruiStatistik();
+
         alert("Data guru berhasil disimpan!");
     }
 
@@ -290,20 +339,47 @@ function tampilkanGuru() {
     hasil.forEach(function(g, index) {
         let tr = document.createElement("tr");
 
-        tr.innerHTML = `
-            <td>${index + 1}</td>
-            <td>${g.foto ? `<img src="${g.foto}" alt="Foto guru">` : "Belum ada foto"}</td>
-            <td></td>
-            <td></td>
-            <td class="aksi">
-                <button class="edit" onclick="editGuru(${g.id})">Edit</button>
-                <button class="hapus" onclick="hapusGuru(${g.id})">Hapus</button>
-            </td>
-        `;
+        let nomor = document.createElement("td");
+        nomor.textContent = index + 1;
 
-        tr.cells[2].textContent = g.nama;
-        tr.cells[3].textContent = g.mapel;
+        let selFoto = document.createElement("td");
 
+        if (g.foto) {
+            let gambar = document.createElement("img");
+            gambar.src = g.foto;
+            gambar.alt = "Foto guru";
+            selFoto.appendChild(gambar);
+        } else {
+            selFoto.textContent = "Belum ada foto";
+        }
+
+        let nama = document.createElement("td");
+        nama.textContent = g.nama;
+
+        let mapel = document.createElement("td");
+        mapel.textContent = g.mapel;
+
+        let aksi = document.createElement("td");
+        aksi.className = "aksi";
+
+        let tombolEdit = document.createElement("button");
+        tombolEdit.textContent = "Edit";
+        tombolEdit.className = "edit";
+        tombolEdit.onclick = function() {
+            editGuru(g.id);
+        };
+
+        let tombolHapus = document.createElement("button");
+        tombolHapus.textContent = "Hapus";
+        tombolHapus.className = "hapus";
+        tombolHapus.onclick = function() {
+            hapusGuru(g.id);
+        };
+
+        aksi.appendChild(tombolEdit);
+        aksi.appendChild(tombolHapus);
+
+        tr.append(nomor, selFoto, nama, mapel, aksi);
         isi.appendChild(tr);
     });
 }
@@ -316,6 +392,7 @@ function editGuru(id) {
     document.getElementById("namaGuru").value = g.nama;
     document.getElementById("mapelGuru").value = g.mapel;
     document.getElementById("fotoGuru").value = "";
+
     document.getElementById("judulFormGuru").textContent = "Edit Guru";
     document.getElementById("formGuru").style.display = "block";
 }
@@ -324,6 +401,7 @@ function hapusGuru(id) {
     if (!confirm("Yakin ingin menghapus data guru ini?")) return;
 
     dataGuru = dataGuru.filter(g => g.id !== id);
+
     simpanPenyimpanan();
     tampilkanGuru();
     perbaruiStatistik();
@@ -331,3 +409,4 @@ function hapusGuru(id) {
 
 // TAMPILAN AWAL
 perbaruiStatistik();
+tampilkanSiswa();
