@@ -9,192 +9,128 @@
 </head>
 <body>
 
+<header>
     <h1>BIODATA SEKOLAH</h1>
     <p>Website Data Siswa dan Guru</p>
+</header>
 
-    <button onclick="tampilkanSiswa()">Siswa</button>
-    <button onclick="tampilkanGuru()">Guru</button>
+<nav>
+    <button onclick="tampilkanHalaman('dashboard')">Dashboard</button>
+    <button onclick="tampilkanHalaman('siswa')">Siswa</button>
+    <button onclick="tampilkanHalaman('guru')">Guru</button>
+</nav>
 
-    <!-- HALAMAN SISWA -->
-    <div id="halamanSiswa">
+<main>
+    <section id="dashboard" class="halaman">
+        <h2>Dashboard</h2>
+        <div class="statistik">
+            <div class="kartu">
+                <h3 id="jumlahSiswa">1</h3>
+                <p>Jumlah Siswa</p>
+            </div>
+            <div class="kartu">
+                <h3 id="jumlahGuru">1</h3>
+                <p>Jumlah Guru</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="siswa" class="halaman" style="display:none">
         <h2>Data Siswa</h2>
-
-        <input
-            type="text"
-            id="cariSiswa"
+        <input type="text" id="cariSiswa"
             placeholder="Cari nama, NIS, atau kelas..."
-            oninput="cariDataSiswa()"
-        >
+            oninput="tampilkanSiswa()">
 
-        <button onclick="tambahSiswa()">Tambah Siswa</button>
+        <button onclick="bukaFormSiswa()">Tambah Siswa</button>
 
-        <!-- FORM TAMBAH SISWA -->
-        <div id="formSiswa" style="display:none;">
-            <h3>Tambah Data Siswa</h3>
+        <div id="formSiswa" class="form" style="display:none">
+            <h3 id="judulFormSiswa">Tambah Siswa</h3>
+            <input type="hidden" id="idSiswa">
 
-            <p>Nama Siswa</p>
-            <input type="text" id="namaBaru" placeholder="Nama siswa">
+            <label>Nama Siswa</label>
+            <input type="text" id="namaSiswa">
 
-            <p>NIS</p>
-            <input type="text" id="nisBaru" placeholder="NIS">
+            <label>NIS</label>
+            <input type="text" id="nisSiswa">
 
-            <p>Kelas</p>
-            <input type="text" id="kelasBaru" placeholder="Kelas">
+            <label>Kelas</label>
+            <input type="text" id="kelasSiswa">
 
-            <p>Foto Siswa</p>
-            <input type="file" id="fotoBaru" accept="image/*">
+            <label>Foto Siswa</label>
+            <input type="file" id="fotoSiswa" accept="image/*">
 
-            <br><br>
             <button onclick="simpanSiswa()">Simpan</button>
+            <button onclick="tutupForm('formSiswa')">Batal</button>
         </div>
 
-        <br>
+        <p id="kosongSiswa"></p>
 
-        <table border="1" id="tabelSiswa">
-            <tr>
-                <th>No</th>
-                <th>Nama</th>
-                <th>NIS</th>
-                <th>Kelas</th>
-                <th>Foto</th>
-            </tr>
+        <div class="tabel">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Foto</th>
+                        <th>Nama</th>
+                        <th>NIS</th>
+                        <th>Kelas</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="isiSiswa"></tbody>
+            </table>
+        </div>
+    </section>
 
-            <tr>
-                <td>1</td>
-                <td>Mei</td>
-                <td>001</td>
-                <td>XI TKJ</td>
-                <td>Belum ada foto</td>
-            </tr>
-        </table>
-
-        <p id="pesanTidakAda" style="display:none;">
-            Data siswa tidak ditemukan.
-        </p>
-    </div>
-
-    <!-- HALAMAN GURU -->
-    <div id="halamanGuru" style="display:none;">
+    <section id="guru" class="halaman" style="display:none">
         <h2>Data Guru</h2>
+        <input type="text" id="cariGuru"
+            placeholder="Cari nama atau mata pelajaran..."
+            oninput="tampilkanGuru()">
 
-        <table border="1">
-            <tr>
-                <th>No</th>
-                <th>Nama Guru</th>
-                <th>Mata Pelajaran</th>
-            </tr>
+        <button onclick="bukaFormGuru()">Tambah Guru</button>
 
-            <tr>
-                <td>1</td>
-                <td>Yasir</td>
-                <td>Produktif TKJ</td>
-            </tr>
-        </table>
-    </div>
+        <div id="formGuru" class="form" style="display:none">
+            <h3 id="judulFormGuru">Tambah Guru</h3>
+            <input type="hidden" id="idGuru">
 
-    <script>
-        
-        function tampilkanSiswa() {
-            document.getElementById("halamanSiswa").style.display = "block";
-            document.getElementById("halamanGuru").style.display = "none";
-        }
+            <label>Nama Guru</label>
+            <input type="text" id="namaGuru">
 
-        
-        function tampilkanGuru() {
-            document.getElementById("halamanSiswa").style.display = "none";
-            document.getElementById("halamanGuru").style.display = "block";
-        }
+            <label>Mata Pelajaran</label>
+            <input type="text" id="mapelGuru">
 
-        
-        function tambahSiswa() {
-            document.getElementById("formSiswa").style.display = "block";
-        }
+            <label>Foto Guru</label>
+            <input type="file" id="fotoGuru" accept="image/*">
 
-        
-        function simpanSiswa() {
-            let nama = document.getElementById("namaBaru").value.trim();
-            let nis = document.getElementById("nisBaru").value.trim();
-            let kelas = document.getElementById("kelasBaru").value.trim();
-            let foto = document.getElementById("fotoBaru").files[0];
+            <button onclick="simpanGuru()">Simpan</button>
+            <button onclick="tutupForm('formGuru')">Batal</button>
+        </div>
 
-            if (nama === "" || nis === "" || kelas === "" || !foto) {
-                alert("Semua data dan foto harus diisi!");
-                return;
-            }
+        <p id="kosongGuru"></p>
 
-            if (!foto.type.startsWith("image/")) {
-                alert("File harus berupa gambar!");
-                return;
-            }
+        <div class="tabel">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Foto</th>
+                        <th>Nama Guru</th>
+                        <th>Mata Pelajaran</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="isiGuru"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
 
-            let reader = new FileReader();
+<footer>
+    <p>Website Biodata Sekolah</p>
+</footer>
 
-            reader.onload = function(e) {
-                let tabel = document.getElementById("tabelSiswa");
-                let baris = tabel.insertRow();
-
-                baris.insertCell(0).textContent = tabel.rows.length - 1;
-                baris.insertCell(1).textContent = nama;
-                baris.insertCell(2).textContent = nis;
-                baris.insertCell(3).textContent = kelas;
-
-                let selFoto = baris.insertCell(4);
-                let gambar = document.createElement("img");
-
-                gambar.src = e.target.result;
-                gambar.width = 70;
-                gambar.alt = "Foto " + nama;
-
-                selFoto.appendChild(gambar);
-
-                document.getElementById("formSiswa").style.display = "none";
-                document.getElementById("namaBaru").value = "";
-                document.getElementById("nisBaru").value = "";
-                document.getElementById("kelasBaru").value = "";
-                document.getElementById("fotoBaru").value = "";
-
-                cariDataSiswa();
-
-                alert("Data siswa berhasil ditambahkan!");
-            };
-
-            reader.readAsDataURL(foto);
-        }
-
-        // FITUR PENCARIAN SISWA
-        function cariDataSiswa() {
-            let input = document.getElementById("cariSiswa").value.toLowerCase();
-            let tabel = document.getElementById("tabelSiswa");
-            let baris = tabel.getElementsByTagName("tr");
-            let jumlahDitemukan = 0;
-
-            for (let i = 1; i < baris.length; i++) {
-                let kolom = baris[i].getElementsByTagName("td");
-
-                let nama = kolom[1].textContent.toLowerCase();
-                let nis = kolom[2].textContent.toLowerCase();
-                let kelas = kolom[3].textContent.toLowerCase();
-
-                if (
-                    nama.includes(input) ||
-                    nis.includes(input) ||
-                    kelas.includes(input)
-                ) {
-                    baris[i].style.display = "";
-                    jumlahDitemukan++;
-                } else {
-                    baris[i].style.display = "none";
-                }
-            }
-
-            document.getElementById("pesanTidakAda").style.display =
-                jumlahDitemukan === 0 ? "block" : "none";
-        }
-    </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="script.js"></script>
-
-
+<script src="script.js"></script>
 </body>
-</html
+</html>
+
